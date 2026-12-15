@@ -1,0 +1,7 @@
+my-t5-model/
+my-t5-model-short/
+indobert_saliency_best_model/
+__pycache__/
+*.ipynb_checkpoints/
+server.log
+*.log

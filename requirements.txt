@@ -1,0 +1,7 @@
+flask>=3.0
+torch>=2.0
+transformers>=4.40,<5
+sentencepiece>=0.1.99
+tiktoken>=0.5
+faster-whisper>=1.0
+gunicorn>=21.2
