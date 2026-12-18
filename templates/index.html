@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05070f" />
-    <title>Political Document Summarizer — Long &amp; Short</title>
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Political Podcast Summarizer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #f8fafc;
         --ink: #0f172a;
         --muted: #475569;
         --faint: #64748b;
@@ -21,11 +20,8 @@
         --line2: rgba(15, 23, 42, 0.14);
         --accent: #6366f1;
         --accent2: #14b8a6;
-        --violet: #8b5cf6;
         --amber: #f59e0b;
         --ok: #16a34a;
-        --surface: rgba(15, 23, 42, 0.035);
-        --surface2: rgba(15, 23, 42, 0.02);
         --radius: 24px;
         --mono: "JetBrains Mono", ui-monospace, monospace;
       }
@@ -140,39 +136,6 @@
         margin-bottom: 40px;
         animation: rise 0.6s ease backwards;
       }
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 14px 6px 10px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(15, 23, 42, 0.035);
-        font-family: var(--mono);
-        font-size: 0.62rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .pulse-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent2);
-        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.5);
-        animation: pulse 2.4s ease-out infinite;
-      }
-      @keyframes pulse {
-        0% {
-          box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45);
-        }
-        70% {
-          box-shadow: 0 0 0 8px rgba(20, 184, 166, 0);
-        }
-        100% {
-          box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
-        }
-      }
       h1 {
         margin-top: 18px;
         font-size: clamp(2rem, 4.4vw, 3.1rem);
@@ -201,49 +164,6 @@
         margin-right: auto;
         line-height: 1.65;
       }
-      .pipeline {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 20px;
-      }
-      .pipe-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .chip {
-        padding: 5px 11px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(15, 23, 42, 0.035);
-        font-family: var(--mono);
-        font-size: 0.66rem;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-        transition:
-          border-color 0.25s,
-          color 0.25s,
-          background 0.25s;
-      }
-      .chip:hover {
-        color: var(--ink);
-        border-color: var(--line2);
-        background: rgba(15, 23, 42, 0.06);
-      }
-      .chip.accent {
-        color: #0f766e;
-        border-color: rgba(20, 184, 166, 0.32);
-        background: rgba(20, 184, 166, 0.1);
-      }
-      .arr {
-        color: var(--faint);
-        font-size: 0.72rem;
-        line-height: 1;
-      }
-
       .grid {
         display: grid;
         grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
@@ -310,9 +230,6 @@
         flex-direction: column;
         min-height: 0;
       }
-      .col-right .panel:nth-child(1) {
-        animation-delay: 0.06s;
-      }
       .col-right .panel:nth-child(2) {
         animation-delay: 0.12s;
       }
@@ -364,14 +281,6 @@
         background: linear-gradient(135deg, var(--amber), #fb7185);
         box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
       }
-      .hint-label {
-        font-family: var(--mono);
-        font-size: 0.6rem;
-        color: var(--faint);
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-      }
-
       .tab-nav {
         display: flex;
         gap: 8px;
@@ -520,22 +429,6 @@
         color: #be123c;
         border-color: rgba(190, 18, 60, 0.3);
         background: rgba(190, 18, 60, 0.07);
-      }
-      .token-warn {
-        display: none;
-        margin-top: 10px;
-        padding: 8px 12px;
-        border-radius: 10px;
-        border: 1px dashed rgba(245, 158, 11, 0.4);
-        background: rgba(245, 158, 11, 0.08);
-        color: #92400e;
-        font-family: var(--mono);
-        font-size: 0.64rem;
-        line-height: 1.6;
-        text-align: center;
-      }
-      .token-warn.show {
-        display: block;
       }
       .mini {
         border: 1px solid var(--line);
@@ -721,10 +614,6 @@
         to {
           transform: rotate(360deg);
         }
-      }
-
-      #inputPanel {
-        position: relative;
       }
       #inputPanel.dragging {
         border-color: rgba(20, 184, 166, 0.5);
@@ -1017,9 +906,102 @@
       footer .nowrap {
         white-space: nowrap;
       }
-      footer b {
-        color: #334155;
-        font-weight: 500;
+      .toast-stack {
+        position: fixed;
+        top: max(20px, env(safe-area-inset-top, 0px));
+        right: 20px;
+        z-index: 80;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: min(360px, calc(100vw - 32px));
+        pointer-events: none;
+      }
+      .toast {
+        pointer-events: auto;
+        position: relative;
+        display: flex;
+        gap: 12px;
+        padding: 14px 36px 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        border-left: 3px solid var(--amber);
+        background: linear-gradient(180deg, #11172b, #0b0f1d);
+        color: #e2e8f0;
+        animation: toast-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .toast.leaving {
+        animation: toast-out 0.22s ease both;
+      }
+      .toast-ico {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        margin-top: 1px;
+        color: var(--amber);
+      }
+      .toast-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .toast-title {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.3;
+      }
+      .toast-msg {
+        margin-top: 3px;
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: #94a3b8;
+      }
+      .toast-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        color: #64748b;
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
+        border-radius: 6px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .toast-close:hover {
+        color: #f8fafc;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      @keyframes toast-in {
+        from {
+          opacity: 0;
+          transform: translateX(16px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes toast-out {
+        from {
+          opacity: 1;
+          transform: none;
+        }
+        to {
+          opacity: 0;
+          transform: translateX(16px);
+        }
       }
 
       @media (max-width: 900px) {
@@ -1053,9 +1035,6 @@
         .summary.placeholder {
           font-size: 0.68rem;
         }
-        .hint-label {
-          display: none;
-        }
         .metrics {
           margin-top: 12px;
           padding-top: 11px;
@@ -1075,14 +1054,6 @@
           height: 300px;
         }
       }
-      @media (max-width: 600px) {
-        .arr {
-          display: none;
-        }
-        .pipe-item {
-          gap: 0;
-        }
-      }
       @media (max-width: 420px) {
         h1 {
           font-size: 1.78rem;
@@ -1095,13 +1066,6 @@
         }
         .sub {
           font-size: 0.92rem;
-        }
-        .pipeline {
-          gap: 6px;
-        }
-        .chip {
-          font-size: 0.6rem;
-          padding: 4px 9px;
         }
         .or-line {
           font-size: 0.56rem;
@@ -1175,9 +1139,9 @@
         .blob,
         .spinner,
         .skel i,
-        .pulse-dot,
         .panel,
-        .hero {
+        .hero,
+        .toast {
           animation: none;
         }
         * {
@@ -1190,22 +1154,21 @@
     <div class="blob a"></div>
     <div class="blob b"></div>
 
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
     <main class="wrap">
       <header class="hero">
-        <h1>
-          Indonesian Political Podcast <span class="grad">Summarization</span>
-        </h1>
+        <h1>Peringkasan Podcast Politik <span class="grad">Indonesia</span></h1>
         <p class="sub">
-          Turn long political podcast episodes into summaries — paste the
-          transcript or upload the audio.
+          Ubah episode podcast politik menjadi ringkasan - tempel transkrip atau
+          unggah audio.
         </p>
       </header>
       <section class="grid">
-        <!-- ============================ INPUT ============================ -->
         <div class="col-left">
           <div class="panel" id="inputPanel">
             <div class="panel-head">
-              <h2>Input Text</h2>
+              <h2>Teks Input</h2>
               <button
                 class="mini"
                 id="clearBtn"
@@ -1213,44 +1176,39 @@
                 onclick="clearInput()"
                 disabled
               >
-                Clear
+                Hapus
               </button>
             </div>
 
             <div class="ta-wrap" id="taWrap">
               <textarea
                 id="text"
-                placeholder="Paste an Indonesian text: news article, speech transcript, podcast transcript, or report (up to ~700 words per run)."
+                placeholder="Tempel teks berbahasa Indonesia: artikel berita, transkrip pidato, atau transkrip podcast."
               ></textarea>
             </div>
 
             <div class="meta-row">
               <div class="chips">
-                <span class="chip-count">WORDS <b id="wc">0</b></span>
-                <span class="chip-count">CHARS <b id="cc">0</b></span>
+                <span class="chip-count">KATA <b id="wc">0</b></span>
+                <span class="chip-count">KARAKTER <b id="cc">0</b></span>
                 <span
                   class="chip-count"
                   id="tokChip"
-                  title="Estimated tokens for the T5 encoder (max 1,024)"
-                  >~TOKENS <b id="tk">0</b> /1024</span
+                  title="Estimasi dari teks mentah. Kalimat penting diseleksi dulu sebelum masuk tahap peringkasan."
+                  >~TOKEN <b id="tk">0</b></span
                 >
               </div>
             </div>
-            <div class="token-warn" id="tokenWarn">
-              Only the first ~1,024 tokens are summarized — longer input is
-              truncated, not chunked.
-            </div>
-
             <button
               class="btn"
               id="go"
               onclick="summarize()"
               title="Ctrl / Cmd + Enter"
             >
-              Summarize Now
+              Ringkas Sekarang
             </button>
 
-            <div class="or-line"><span>OR</span></div>
+            <div class="or-line"><span>ATAU</span></div>
             <button
               class="btn ghost"
               id="audioBtn"
@@ -1270,7 +1228,7 @@
                 <path d="m7 8 5-5 5 5" />
                 <path d="M4 21h16" />
               </svg>
-              Upload Audio
+              Unggah Audio
             </button>
             <input
               type="file"
@@ -1283,11 +1241,11 @@
 
             <div class="loader" id="loader" aria-live="polite">
               <span class="spinner"></span>
-              <p id="progressTxt">PROCESSING DOCUMENT, PLEASE WAIT</p>
+              <p id="progressTxt">MEMPROSES DOKUMEN, MOHON TUNGGU</p>
             </div>
 
             <div class="drop-hint" id="dropHint">
-              <span>Drop audio file<br />to transcribe</span>
+              <span>Input file audio<br />untuk ditranskrip</span>
             </div>
           </div>
         </div>
@@ -1302,7 +1260,7 @@
               aria-selected="true"
               onclick="switchTab('long')"
             >
-              Long Summary
+              Ringkasan Panjang
             </button>
             <button
               class="tab-btn"
@@ -1311,14 +1269,14 @@
               aria-selected="false"
               onclick="switchTab('short')"
             >
-              Short Summary
+              Ringkasan Pendek
               <span class="tab-badge" id="shortBadge" hidden></span>
             </button>
           </div>
 
           <article class="panel output" id="panelLong">
             <div class="panel-head">
-              <h2><span class="dot dot-long"></span>Long Summary</h2>
+              <h2><span class="dot dot-long"></span>Ringkasan Panjang</h2>
             </div>
 
             <div class="out-body">
@@ -1327,7 +1285,7 @@
                   <path d="M8 7h8M8 12h8M8 17h5" />
                   <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
                 </svg>
-                <span>The long summary will appear here</span>
+                <span>Ringkasan panjang akan muncul di sini</span>
               </div>
               <div class="skel" id="skelLong">
                 <i></i><i></i><i></i><i></i><i></i>
@@ -1341,29 +1299,29 @@
             <div class="metrics">
               <div class="metric">
                 <span class="v" id="lComp">&mdash;</span
-                ><span class="k">Compression</span>
+                ><span class="k">Kompresi</span>
               </div>
               <div class="metric">
                 <span class="v" id="lSal">&mdash;</span
-                ><span class="k">Salient</span>
+                ><span class="k">Salien</span>
               </div>
               <div class="metric">
                 <span class="v" id="lTime">&mdash;</span
-                ><span class="k">Seconds</span>
+                ><span class="k">Detik</span>
               </div>
             </div>
 
             <div class="out-foot">
               <div class="chips">
-                <span class="chip-count">WORDS <b id="lw">0</b></span>
-                <span class="chip-count">CHARS <b id="lc">0</b></span>
+                <span class="chip-count">KATA <b id="lw">0</b></span>
+                <span class="chip-count">KARAKTER <b id="lc">0</b></span>
               </div>
               <button
                 class="copy-btn"
                 id="copyLong"
                 onclick="copyBox('summaryLong', this)"
               >
-                Copy
+                Salin
               </button>
             </div>
           </article>
@@ -1371,7 +1329,7 @@
           <!-- SHORT -->
           <article class="panel output" id="panelShort" style="display: none">
             <div class="panel-head">
-              <h2><span class="dot dot-short"></span>Short Summary</h2>
+              <h2><span class="dot dot-short"></span>Ringkasan Pendek</h2>
             </div>
 
             <div class="out-body">
@@ -1380,7 +1338,7 @@
                   <path d="M8 9h8M8 14h5" />
                   <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
                 </svg>
-                <span>The short summary will appear here</span>
+                <span>Ringkasan pendek akan muncul di sini</span>
               </div>
               <div class="skel" id="skelShort">
                 <i></i><i></i><i></i><i></i>
@@ -1394,29 +1352,29 @@
             <div class="metrics">
               <div class="metric">
                 <span class="v" id="sComp">&mdash;</span
-                ><span class="k">Compression</span>
+                ><span class="k">Kompresi</span>
               </div>
               <div class="metric">
                 <span class="v" id="sSal">&mdash;</span
-                ><span class="k">Salient</span>
+                ><span class="k">Salien</span>
               </div>
               <div class="metric">
                 <span class="v" id="sTime">&mdash;</span
-                ><span class="k">Seconds</span>
+                ><span class="k">Detik</span>
               </div>
             </div>
 
             <div class="out-foot">
               <div class="chips">
-                <span class="chip-count">WORDS <b id="sw">0</b></span>
-                <span class="chip-count">CHARS <b id="sc">0</b></span>
+                <span class="chip-count">KATA <b id="sw">0</b></span>
+                <span class="chip-count">KARAKTER <b id="sc">0</b></span>
               </div>
               <button
                 class="copy-btn"
                 id="copyShort"
                 onclick="copyBox('summaryShort', this)"
               >
-                Copy
+                Salin
               </button>
             </div>
           </article>
@@ -1446,6 +1404,39 @@
         return Math.ceil(words * TOKENS_PER_WORD);
       }
 
+      const toastStack = document.getElementById("toastStack");
+      let currentToast = null,
+        currentToastTimer = null;
+
+      function showToast(title, message, { timeout = 5000 } = {}) {
+        if (currentToast) {
+          clearTimeout(currentToastTimer);
+          currentToast.remove();
+          currentToast = null;
+        }
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.setAttribute("role", "alert");
+        el.innerHTML =
+          '<svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 9 0 4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>' +
+          '<div class="toast-body"><div class="toast-title"></div><div class="toast-msg"></div></div>' +
+          '<button class="toast-close" aria-label="Tutup" onclick="dismissToast()">&times;</button>';
+        el.querySelector(".toast-title").textContent = title;
+        el.querySelector(".toast-msg").textContent = message;
+        toastStack.appendChild(el);
+        currentToast = el;
+        currentToastTimer = setTimeout(dismissToast, timeout);
+      }
+
+      function dismissToast() {
+        if (!currentToast) return;
+        const el = currentToast;
+        currentToast = null;
+        clearTimeout(currentToastTimer);
+        el.classList.add("leaving");
+        setTimeout(() => el.remove(), 220);
+      }
+
       function syncCounts() {
         const words = (ta.value.trim().match(/\S+/g) || []).length;
         const tok = estTokens(words);
@@ -1454,7 +1445,6 @@
         document.getElementById("tk").textContent = tok;
         const over = tok > TOKEN_LIMIT;
         document.getElementById("tokChip").classList.toggle("over", over);
-        document.getElementById("tokenWarn").classList.toggle("show", over);
         clearBtn.disabled = !ta.value.length;
         document
           .getElementById("taWrap")
@@ -1471,6 +1461,22 @@
         ta.value = "";
         syncCounts();
         ta.focus();
+        resetOutputs();
+      }
+
+      function resetOutputs() {
+        ["long", "short"].forEach((k) => {
+          const m = BOX[k];
+          document.getElementById(m.skel).classList.remove("show");
+          const box = document.getElementById(m.box);
+          box.classList.remove("hide", "placeholder", "pop");
+          box.classList.add("empty");
+          box.innerHTML = m.emptyHTML;
+          document.getElementById(m.copy).style.display = "none";
+        });
+        resetStats();
+        document.getElementById("shortBadge").hidden = true;
+        switchTab("long");
       }
       function switchTab(which) {
         const showLong = which === "long";
@@ -1501,17 +1507,16 @@
         } catch (e) {
           if (res.status === 502 || res.status === 503 || res.status === 504)
             throw new Error(
-              "Server sedang sibuk / koneksi terputus. Coba lagi beberapa detik.",
+              "Server is busy or the connection was interrupted. Please try again in a few seconds.",
             );
           throw new Error(
-            "Server tidak menjawab JSON (status " +
+            "Server did not return JSON (status " +
               res.status +
-              "). Coba lagi.",
+              "). Please try again.",
           );
         }
       }
 
-      /* ---------- peta elemen per kotak output ---------- */
       const BOX = {
         long: {
           box: "summaryLong",
@@ -1522,6 +1527,8 @@
           time: "lTime",
           meter: "meterLong",
           copy: "copyLong",
+          emptyHTML:
+            '<svg class="empty-ico" viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5" /><rect x="3.5" y="3.5" width="17" height="17" rx="4" /></svg><span>Ringkasan panjang akan muncul di sini</span>',
         },
         short: {
           box: "summaryShort",
@@ -1532,6 +1539,8 @@
           time: "sTime",
           meter: "meterShort",
           copy: "copyShort",
+          emptyHTML:
+            '<svg class="empty-ico" viewBox="0 0 24 24"><path d="M8 9h8M8 14h5" /><rect x="3.5" y="3.5" width="17" height="17" rx="4" /></svg><span>Ringkasan pendek akan muncul di sini</span>',
         },
       };
 
@@ -1671,6 +1680,10 @@
       async function summarize() {
         const text = ta.value.trim();
         if (!text) {
+          showToast(
+            "Teks masih kosong",
+            "Tempel atau tulis dokumen dulu sebelum memulai peringkasan.",
+          );
           ta.focus();
           return;
         }
@@ -1705,7 +1718,7 @@
         navigator.clipboard.writeText(document.getElementById(id).textContent);
         const old = btn.textContent;
         btn.classList.add("copied");
-        btn.textContent = "Copied";
+        btn.textContent = "Disalin";
         setTimeout(() => {
           btn.classList.remove("copied");
           btn.textContent = old;
@@ -1757,13 +1770,13 @@
         const ext = (file.name.split(".").pop() || "").toLowerCase();
         if (!["mp3", "wav", "m4a", "ogg", "flac", "webm"].includes(ext)) {
           st.className = "audio-status err";
-          st.textContent = "Unsupported format: " + file.name;
+          st.textContent = "Format tidak didukung: " + file.name;
           return;
         }
         btn.disabled = true;
         go.disabled = true;
         st.className = "audio-status";
-        st.textContent = "TRANSCRIBING " + file.name.toUpperCase() + " ...";
+        st.textContent = "MENTRANSKRIP " + file.name.toUpperCase() + " ...";
         const fd = new FormData();
         fd.append("file", file);
         fd.append("kind", "transcribe");
@@ -1793,10 +1806,10 @@
           ta.value = transcript;
           syncCounts();
           st.className = "audio-status ok";
-          st.textContent = "TRANSCRIBE READY";
-          setWaiting(true); // pipeline lanjut otomatis ke summarization
+          st.textContent = "TRANSKRIP SIAP";
+          setWaiting(true);
           await pollJob(j.job_id, () => {
-            st.textContent = "DONE";
+            st.textContent = "SELESAI";
           });
         } catch (e) {
           st.className = "audio-status err";

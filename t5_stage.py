@@ -1,36 +1,14 @@
-# -*- coding: utf-8 -*-
-"""
-t5_stage
-=============================================================================
-[4] T5 abstractive summarization - SINGLE PASS (truncate)
-
-  Model: fine-tuned ./my-t5-model
-  - decode params dari generation_config.json checkpoint
-  - TIDAK ADA chunking / hierarchical.
-  - selected_text langsung masuk T5; tokenizer memotong ke
-    `inputs_length` config (1024 token) -> cepat, satu generate.
-  - device cuda / mps / cpu + fallback CPU.
-
-Usage:
-    from t5_stage import T5Summarizer
-    t5 = T5Summarizer('./my-t5-model', device)
-    final, info = t5.summarize(selected_text, infer_lock=INFER_LOCK)
-=============================================================================
-"""
-
 import logging
 import os
-
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
 
 DEFAULT_MAX_INPUT = 1024
 
-
 class T5Summarizer:
     def __init__(self,
-                 model_name: str = "./my-t5-model",
+                 model_name: str = "gabywayne/my-t5-model",
                  device: str = None,
                  max_input: int = None,
                  logger=None):
@@ -72,21 +50,11 @@ class T5Summarizer:
 
     def _generate_once(self, text: str) -> str:
         enc = self.tok(text, return_tensors="pt", truncation=True,
-                       max_length=self.max_input)
+                    max_length=self.max_input)
         enc = {k: v.to(self.device) for k, v in enc.items()}
-        try:
-            out = self.model.generate(**enc)
-        except Exception as exc:
-            self.logger.warning(f"{self.device} generate error ({exc}); "
-                                f"fallback CPU")
-            self.model = self.model.to("cpu")
-            self.device = "cpu"
-            torch.set_num_threads(max(1, (os.cpu_count() or 2) - 1))
-            enc = self.tok(text, return_tensors="pt", truncation=True,
-                           max_length=self.max_input)
-            out = self.model.generate(**enc)
+        out = self.model.generate(**enc)
         return self.tok.decode(out[0], skip_special_tokens=True,
-                               clean_up_tokenization_spaces=True)
+                            clean_up_tokenization_spaces=True)
 
     def summarize(self, selected_text: str, infer_lock=None):
         """[4] Satu pass; teks melebihi max_input dipotong di awal."""

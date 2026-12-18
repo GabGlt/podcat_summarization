@@ -1,18 +1,7 @@
-# -*- coding: utf-8 -*-
-"""whisper_stage
-
-[1] TRANSCRIPT - Whisper large-v3 via faster-whisper (CTranslate2)
-Struktur mengikuti Deployment.zip (cache model, cuda/cpu otomatis,
-vad_filter=True) - device GPU CUDA fp16 bila tersedia, selain itu CPU int8.
-"""
-
 import torch
 from faster_whisper import WhisperModel
 
-
-# Cache model agar tidak dimuat ulang untuk setiap audio.
 _MODEL_CACHE = {}
-
 
 def load_whisper_model(model_size="large-v3"):
     if model_size not in _MODEL_CACHE:

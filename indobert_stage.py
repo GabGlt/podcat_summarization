@@ -1,30 +1,10 @@
-# -*- coding: utf-8 -*-
-"""
-indobert_stage
-=============================================================================
-[3] SALIENT / NON-SALIENT - IndoBERT fine-tuned classifier
-  Model: fine-tuned checkpoint ./indobert_saliency_best_model
-    - BertForSequenceClassification, id2label: 0=non-salient, 1=salient
-    - sesuai notebook IndoBERT_Saliency_Classifier_StepByStep:
-      prediksi argmax(logits) @ MAX_LENGTH=512
-  Rule balancing (aturan label_document ipynb): bila SEMUA kalimat
-  disebut salient (dokumen >= 6 kalimat) → hanya sepaluh teratas
-  (probability tertinggi) yang diselamatkan.
-Usage:
-    from indobert_stage import SaliencyClassifier
-    clf = SaliencyClassifier('./indobert_saliency_best_model', device)
-    salient, info = select_salient_sentences(clf, sents)
-      (select_salient_sentences menerima INFER_LOCK dari pemilik server)
-=============================================================================
-"""
-
 import os
 
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 DEFAULT_CHECKPOINT = os.getenv(
-    "INDOBERT_CLASSIFIER_DIR", "./indobert_saliency_best_model")
+    "INDOBERT_CLASSIFIER_DIR", "gabywayne/indobert-saliency")
 
 
 class SaliencyClassifier:
@@ -33,10 +13,7 @@ class SaliencyClassifier:
         self.model = AutoModelForSequenceClassification.from_pretrained(path)
         self.model.to(device).eval()
         self.device = device
-        self.id2label = self.model.config.id2label  # {0:'non-salient',1:'salient'}
-        # max_length ikut checkpoint (pola zip Deployment) - sumbernya config
-        # model (max_position_embeddings=512), BUKAN tokenizer_config karena
-        # model_max_length hasil Trainer save berisi nilai sampah (1e309).
+        self.id2label = self.model.config.id2label
         self.max_length = int(getattr(self.model.config,
                                       "max_position_embeddings", 512))
 

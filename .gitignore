@@ -5,3 +5,5 @@ __pycache__/
 *.ipynb_checkpoints/
 server.log
 *.log
+hasil.txt
+test.py
