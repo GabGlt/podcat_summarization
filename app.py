@@ -17,7 +17,8 @@ logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger("summarization-pipeline")
 
-WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "large-v3")
+# WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "large-v3")
+WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "medium")
 
 INDOBERT_MODEL_PATH = os.getenv("INDOBERT_MODEL_PATH", "gabywayne/indobert-saliency")
 

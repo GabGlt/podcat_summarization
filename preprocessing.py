@@ -147,6 +147,9 @@ FRASA_SALAM = [
     "wr wb",
     "wr",
     "wb",
+    "bismillahirrahmanirrahim",
+    "alhamdulillah",
+    "hahaha",
 ]
 
 FRASA_INTRO_OUTRO = [
@@ -155,6 +158,9 @@ FRASA_INTRO_OUTRO = [
     "terima kasih sudah menonton",
     "terima kasih telah menonton",
     "sampai jumpa",
+    "sampai ketemu lagi",
+    "terima kasih",
+    "terimakasih",
     "bye-bye",
     "dadah",
     "produced by totalpolitik",
