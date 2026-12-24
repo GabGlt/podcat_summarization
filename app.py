@@ -234,7 +234,7 @@ def process_transcript(job_id, transcript, start_time):
         update_job(
             job_id,
             status="done",
-            message="Ringkasan Selesai.",
+            message="Ringkasan selesai.",
             summary=long_summary,               
             long_summary=long_summary,
             short_summary=short_summary,
@@ -288,7 +288,7 @@ def process_audio(job_id, audio_bytes, filename):
     try:
         suffix = os.path.splitext(filename)[1].lower()
         if suffix not in AUDIO_EXTS:
-            raise ValueError("Unsupported audio format.")
+            raise ValueError("Format audio tidak didukung.")
 
         os.makedirs("cache", exist_ok=True)
         temp_path = os.path.join("cache", f"audio_{job_id[:8]}{suffix}")
@@ -367,11 +367,11 @@ def start():
             if not text_input:
                 return jsonify({
                     "status": "error",
-                    "message": "Masukkan teks terlebih dahulu."}), 400
+                    "message": "Silakan masukkan teks terlebih dahulu."}), 400
             if len(text_input.split()) < 30:
                 return jsonify({
                     "status": "error",
-                    "message": "Text too short (min ~30 words)."}), 400
+                    "message": "Teks yang dimasukkan terlalu pendek (min ~30 kata)."}), 400
 
             job_id = create_job("text")
             executor.submit(process_transcript,
@@ -379,7 +379,7 @@ def start():
             return jsonify({
                 "status": "queued",
                 "job_id": job_id,
-                "message": "Text summarization queued."}), 202
+                "message": "Pemrosesan teks telah ditambahkan ke antrean."}), 202
 
         # AUDIO JOB
         if audio_file and audio_file.filename:
@@ -396,7 +396,7 @@ def start():
             return jsonify({
                 "status": "queued",
                 "job_id": job_id,
-                "message": "Audio processing queued."}), 202
+                "message": "Pemrosesan audio telah ditambahkan ke antrean."}), 202
 
         return jsonify({
             "status": "error",
@@ -415,9 +415,8 @@ def status(job_id):
     if job is None:
         return jsonify({
             "status": "error",
-            "message": "Job tidak ditemukan."}), 404
+            "message": "Proses tidak ditemukan."}), 404
     if job.get("status") == "transcribed":
-        # tampilkan panjang transkrip saja, isi lewat /result
         job["transcript_length"] = len(job.get("text", ""))
         job.pop("text", None)
     text_now = job.get("text", "") or job.get("original_transcript", "")
@@ -455,7 +454,6 @@ def status(job_id):
         "compression_ratio": job.get("compression_ratio", 0),
         "compression_ratio_short": job.get("compression_ratio_short", 0),
         "transcript_length": job.get("transcript_length", 0),
-        # jumlah kata INPUT (untuk hitung compression % di frontend)
         "input_words": len((text_now or "").split()) if text_now else 0,
     })
 
@@ -468,7 +466,7 @@ def result(job_id):
     if job is None:
         return jsonify({
             "status": "error",
-            "message": "Job tidak ditemukan."}), 404
+            "message": "Proses tidak ditemukan."}), 404
     return jsonify(job)
 
 @app.route("/health", methods=["GET"])
