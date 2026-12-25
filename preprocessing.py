@@ -399,6 +399,7 @@ def segment_sentences(text: str, min_words: int = 4):
     if not text:
         return []
     out = []
+    seen = set()
     for sent in _SENT_SPLIT.split(text):
         words = sent.split()
         if len(words) > 60:
@@ -408,8 +409,17 @@ def segment_sentences(text: str, min_words: int = 4):
                     for i in range(0, len(words), size)]
         else:
             subs = [sent]
-        out.extend(seg.strip() for seg in subs if seg.strip())
-    return [s for s in out if _word_count(s) >= min_words]
+        for seg in subs:
+            seg = seg.strip()
+            if not seg or _word_count(seg) < min_words:
+                continue
+            # abaikan beda kapital, spasi ganda, dan titik di akhir
+            key = " ".join(seg.casefold().split()).rstrip(". ")
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(seg)
+    return out
 
 
 segment_sentences_ipy = segment_sentences
