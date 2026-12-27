@@ -17,8 +17,7 @@ logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s | %(levelname)s | %(message)s")
 logger = logging.getLogger("summarization-pipeline")
 
-# WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "large-v3")
-WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "medium")
+WHISPER_MODEL_SIZE = os.getenv("WHISPER_MODEL_SIZE", "whisper-large-v3")
 
 INDOBERT_MODEL_PATH = os.getenv("INDOBERT_MODEL_PATH", "gabywayne/indobert-saliency")
 
@@ -42,7 +41,7 @@ SHORT_SUMMARY_PLACEHOLDER = (
 )
 
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 1024 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
 # Worker terbatas (1) + INFER_LOCK: proses model tidak boleh bersamaan
@@ -66,7 +65,7 @@ short_status = "placeholder"
 short_note = ""             # alasan short belum aktif (ditampilkan di UI)
 
 try:
-    logger.info("[1] Loading Whisper large-v3 (faster-whisper) ...")
+    logger.info("[1] Loading Whisper large-v3 (Groq) ...")
     from whisper_stage import load_whisper_model
     load_whisper_model()
 
@@ -471,8 +470,6 @@ def result(job_id):
 
 @app.route("/health", methods=["GET"])
 def health():
-    asr_device = ("cuda fp16" if torch.cuda.is_available()
-                  else "cpu int8")
     return jsonify({
         "status": "healthy",
         "t5_loaded": long_summarizer is not None,                       
@@ -496,7 +493,7 @@ def health():
         "t5_load_error": t5_load_error,
         "indobert_loaded": classifier is not None,
         "indobert_model_path": INDOBERT_MODEL_PATH,
-        "stage1_transcript": f"faster-whisper large-v3 {asr_device}",
+        "stage1_transcript": f"groq whisper-large-v3",
         "stage2_preprocessing": ("preprocess_document (EDA_Final) + "
                                  "segment_sentences (>60 kata pecah, "
                                  "<4 kata buang)"),

@@ -8,3 +8,4 @@ server.log
 hasil.txt
 test.py
 baseline_dataset.csv
+.env
