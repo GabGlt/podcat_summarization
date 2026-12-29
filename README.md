@@ -73,10 +73,7 @@ App/
 ├── t5_short_stage.py      # [5] T5 short
 ├── templates/
 │   └── index.html         # UI: 1 kotak input, 2 tab output (panjang & pendek)
-├── requirements.txt
-├── .env                   # API key (TIDAK di-commit)
-├── .env.example           # template .env (di-commit)
-└── .gitignore             # berisi .env
+├── requirements.txt           
 ```
 
 Folder model tidak perlu ada di project; model diunduh otomatis dari Hugging Face Hub saat startup pertama, lalu disimpan di cache.
